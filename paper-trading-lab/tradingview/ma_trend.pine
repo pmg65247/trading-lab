@@ -1,0 +1,39 @@
+//@version=6
+indicator("Paper lab: MA trend", overlay=true)
+
+// A TradingView view of the ma_trend baseline in this project.
+// Buy when the fast average crosses above the slow average, sell when the
+// close drops below the exit average. Long only, one position per stock.
+// Add it to a daily chart of each stock in the basket.
+
+fastN = input.int(50, "Fast average", minval=2)
+slowN = input.int(200, "Slow average", minval=3)
+exitN = input.int(200, "Exit average", minval=2)
+startTime = input.time(timestamp("2026-01-02"), "Account start")
+
+fastMa = ta.sma(close, fastN)
+slowMa = ta.sma(close, slowN)
+exitMa = ta.sma(close, exitN)
+
+var bool started = false
+var bool held = false
+
+started := started or time >= startTime
+entry = started and not held and not na(fastMa) and not na(fastMa[1]) and not na(slowMa) and not na(slowMa[1]) and fastMa[1] <= slowMa[1] and fastMa > slowMa
+exitSig = started and held and not na(exitMa) and close < exitMa
+
+if entry
+    held := true
+if exitSig
+    held := false
+
+plot(fastMa, "Fast", color=color.new(color.blue, 0))
+plot(slowMa, "Slow", color=color.new(color.orange, 0))
+plot(exitMa, "Exit", color=color.new(color.red, 0))
+plotshape(entry, "Buy", shape.triangleup, location.belowbar, color.new(color.green, 0), size=size.tiny)
+plotshape(exitSig, "Sell", shape.triangledown, location.abovebar, color.new(color.red, 0), size=size.tiny)
+bgcolor(held ? color.new(color.green, 92) : na, title="Holding")
+plot(held ? 1 : 0, "Held (1 = long)", color=color.gray, display=display.status_line)
+
+alertcondition(entry, "Buy", "MA trend buy {{ticker}} at {{close}}")
+alertcondition(exitSig, "Sell", "MA trend sell {{ticker}} at {{close}}")

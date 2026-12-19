@@ -1,0 +1,77 @@
+//@version=6
+indicator("Paper lab: dual momentum", overlay=true)
+
+// A TradingView view of the dual_momentum rule in this project.
+// It ranks 10 stocks by their 126-day return, holds the top 3 that are positive,
+// and rebalances every 21 daily bars from the account start.
+// Pine cannot place orders in TradingView's paper account. Use the alert and
+// place the fills by hand at the next open.
+
+s01 = input.symbol("NASDAQ:AAPL",  "Symbol 1")
+s02 = input.symbol("NASDAQ:MSFT",  "Symbol 2")
+s03 = input.symbol("NASDAQ:AMZN",  "Symbol 3")
+s04 = input.symbol("NASDAQ:GOOGL", "Symbol 4")
+s05 = input.symbol("NYSE:JPM",     "Symbol 5")
+s06 = input.symbol("NYSE:JNJ",     "Symbol 6")
+s07 = input.symbol("NYSE:XOM",     "Symbol 7")
+s08 = input.symbol("NYSE:PG",      "Symbol 8")
+s09 = input.symbol("NYSE:KO",      "Symbol 9")
+s10 = input.symbol("NASDAQ:NVDA",  "Symbol 10")
+
+lookback  = input.int(126, "Lookback (daily bars)", minval=20)
+topN      = input.int(3, "Hold the top N", minval=1, maxval=10)
+rebalance = input.int(21, "Rebalance every N bars", minval=1)
+startTime = input.time(timestamp("2026-01-02"), "Account start")
+
+c01 = request.security(s01, "1D", close)
+c02 = request.security(s02, "1D", close)
+c03 = request.security(s03, "1D", close)
+c04 = request.security(s04, "1D", close)
+c05 = request.security(s05, "1D", close)
+c06 = request.security(s06, "1D", close)
+c07 = request.security(s07, "1D", close)
+c08 = request.security(s08, "1D", close)
+c09 = request.security(s09, "1D", close)
+c10 = request.security(s10, "1D", close)
+
+// A missing price becomes -1e9, far below any real return, so it sorts last.
+f_score(series float c) =>
+    na(c) or na(c[lookback]) or c[lookback] <= 0 ? -1e9 : (c / c[lookback] - 1.0) * 100.0
+
+var array<string> syms = array.from(s01, s02, s03, s04, s05, s06, s07, s08, s09, s10)
+var array<string> picks = array.new<string>()
+var array<float> scores = array.new_float(10)
+var int days = 1000000
+
+bool changedNow = false
+days += 1
+
+if time >= startTime and days >= rebalance
+    days := 0
+    scores := array.from(f_score(c01), f_score(c02), f_score(c03), f_score(c04), f_score(c05), f_score(c06), f_score(c07), f_score(c08), f_score(c09), f_score(c10))
+    ranked = array.sort_indices(scores, order.descending)
+    newPicks = array.new<string>()
+    for i = 0 to math.min(topN, array.size(ranked)) - 1
+        j = array.get(ranked, i)
+        if array.get(scores, j) > 0
+            array.push(newPicks, array.get(syms, j))
+    changedNow := array.join(newPicks, ",") != array.join(picks, ",")
+    picks := newPicks
+
+var table t = table.new(position.top_right, 3, 11, border_width=1)
+if barstate.islast
+    table.cell(t, 0, 0, "Symbol", text_size=size.small)
+    table.cell(t, 1, 0, "6m %", text_size=size.small)
+    table.cell(t, 2, 0, "Target", text_size=size.small)
+    for i = 0 to 9
+        sym = array.get(syms, i)
+        score = array.get(scores, i)
+        held = array.includes(picks, sym)
+        table.cell(t, 0, i + 1, sym, text_size=size.small)
+        table.cell(t, 1, i + 1, na(score) or score < -1e8 ? "-" : str.tostring(score, "#.##"), text_size=size.small)
+        table.cell(t, 2, i + 1, held ? "YES" : "", text_size=size.small, bgcolor=held ? color.new(color.green, 70) : na)
+
+plot(array.size(picks), "Targets", color=color.blue, display=display.status_line)
+
+if changedNow
+    alert("Dual momentum target: " + (array.size(picks) > 0 ? array.join(picks, ", ") : "cash"), alert.freq_once_per_bar_close)

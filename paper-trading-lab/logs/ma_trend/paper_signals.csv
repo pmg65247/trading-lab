@@ -1,0 +1,12 @@
+date,symbol,action,reason,price,shares,pnl
+2026-01-02,-,start,"paper account opened with $10,000.00",,,
+2026-03-11,PG,buy,target moved up,152.07,6,
+2026-03-13,PG,sell,target flat,148.0,6,-25.37
+2026-05-07,AMZN,buy,target moved up,275.3,3,
+2026-06-08,JPM,buy,target moved up,310.61,3,
+2026-06-23,AMZN,sell,target flat,232.32,3,-129.69
+2026-07-28,PG,buy,target moved up,150.65,6,
+2026-07-31,PG,sell,target flat,142.42,6,-50.26
+2026-08-31,MSFT,buy,target moved up,509.91,1,
+2026-10-19,PG,buy,target moved up,156.99,6,
+2026-11-20,JPM,sell,target flat,319.57,3,25.94

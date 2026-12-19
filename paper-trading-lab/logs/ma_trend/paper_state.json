@@ -1,0 +1,94 @@
+{
+  "rule": "ma_trend",
+  "start_date": "2026-01-02",
+  "starting_cash": 10000.0,
+  "cash": 8368.056303298417,
+  "positions": {
+    "MSFT": {
+      "shares": 1,
+      "entry_date": "2026-08-31",
+      "entry_price": 509.9053849889999,
+      "entry_fee": 0.2549526924944999,
+      "last_price": 441.600006
+    },
+    "PG": {
+      "shares": 6,
+      "entry_date": "2026-10-19",
+      "entry_price": 156.98859476299998,
+      "entry_fee": 0.47096578428899993,
+      "last_price": 173.729996
+    }
+  },
+  "last_date": "2026-12-10",
+  "equity": 9852.036285298418,
+  "last_close": {
+    "AAPL": 341.429993,
+    "MSFT": 441.600006,
+    "AMZN": 249.889999,
+    "GOOGL": 271.980011,
+    "JPM": 303.179993,
+    "JNJ": 257.190002,
+    "XOM": 161.009995,
+    "PG": 173.729996,
+    "KO": 95.18,
+    "NVDA": 125.57
+  },
+  "closed_trades": [
+    {
+      "symbol": "PG",
+      "entry_date": "2026-03-11",
+      "entry_price": 152.074437515,
+      "exit_date": "2026-03-13",
+      "exit_price": 147.99660924600002,
+      "shares": 6,
+      "entry_cost": 912.902848402545,
+      "proceeds": 887.535665648262,
+      "pnl": -25.36718275428302,
+      "return_pct": -2.778738482268084,
+      "costs": 0.900213140283,
+      "reason": "target flat"
+    },
+    {
+      "symbol": "AMZN",
+      "entry_date": "2026-05-07",
+      "entry_price": 275.295008989,
+      "exit_date": "2026-06-23",
+      "exit_price": 232.317452997,
+      "shares": 3,
+      "entry_cost": 826.2979694804834,
+      "proceeds": 696.6038828115045,
+      "pnl": -129.6940866689789,
+      "return_pct": -15.695801207223248,
+      "costs": 0.7614186929789999,
+      "reason": "target flat"
+    },
+    {
+      "symbol": "PG",
+      "entry_date": "2026-07-28",
+      "entry_price": 150.65416265899998,
+      "exit_date": "2026-07-31",
+      "exit_price": 142.42363180200002,
+      "shares": 6,
+      "entry_cost": 904.3769384419768,
+      "proceeds": 854.1145199165941,
+      "pnl": -50.262418525382714,
+      "return_pct": -5.557684676477126,
+      "costs": 0.879233383383,
+      "reason": "target flat"
+    },
+    {
+      "symbol": "JPM",
+      "entry_date": "2026-06-08",
+      "entry_price": 310.607415118,
+      "exit_date": "2026-11-20",
+      "exit_price": 319.570124985,
+      "shares": 3,
+      "entry_cost": 932.2881564766769,
+      "proceeds": 958.2310197675225,
+      "pnl": 25.942863290845594,
+      "return_pct": 2.7827086626188047,
+      "costs": 0.9452663101545,
+      "reason": "target flat"
+    }
+  ]
+}
